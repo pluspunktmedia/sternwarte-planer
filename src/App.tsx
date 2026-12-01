@@ -23,7 +23,7 @@ const SKY_LAYERS: Record<PageId, SkyLayer> = {
 export default function App() {
   // Beobachtungszeitpunkt: läuft live mit oder ist fest gewählt
   const time = useObservationTime();
-  // Beobachtungsort: Sternwarte oder per GPS bestimmter Standort
+  // Beobachtungsort: Startwert Sternwarte, änderbar unter Einstellungen oder per GPS
   const observer = useObserverLocation();
   const page = useHashPage();
 
@@ -40,7 +40,7 @@ export default function App() {
             {page === 'himmel' && <HimmelPage date={time.date} location={observer.location} />}
             {page === 'objekte' && <ObjektePage date={time.date} location={observer.location} />}
             {page === 'planeten' && <PlanetenPage date={time.date} location={observer.location} />}
-            {page === 'einstellungen' && <EinstellungenPage />}
+            {page === 'einstellungen' && <EinstellungenPage observer={observer} />}
           </div>
         </main>
       </div>

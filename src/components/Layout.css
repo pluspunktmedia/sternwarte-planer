@@ -154,27 +154,21 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Standortauswahl: natives Select im Stil der Schaltflächen */
-.pill--select select {
-  appearance: none;
-  padding: 0;
-  background: none;
-  border: 0;
-  color: var(--text-h);
-  font: inherit;
-  cursor: pointer;
+/* Standort: Koordinaten (Link zu den Einstellungen) und GPS-Knopf */
+.topbar__location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.pill--select select:focus-visible {
-  outline: none;
+.icon-btn.is-busy .icon {
+  animation: pulse 1s ease-in-out infinite;
 }
 
-.pill--select:focus-within {
-  border-color: var(--accent);
-}
-
-.pill--select option {
-  background: var(--surface-2);
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .topbar__error {

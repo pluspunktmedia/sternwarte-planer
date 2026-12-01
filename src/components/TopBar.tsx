@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { LOCATION_PRESETS } from '../data/location';
 import { formatDateTime, toLocalInputValue } from '../lib/dateInput';
 import { formatCoordinates } from '../lib/format';
 import type { ObservationTime } from '../lib/useObservationTime';
@@ -10,10 +9,6 @@ interface TopBarProps {
   time: ObservationTime;
   observer: ObserverLocation;
 }
-
-/** Werte der Standortauswahl, die keinem festen Ort entsprechen */
-const CUSTOM = 'eigener';
-const GPS = 'gps';
 
 /** Kopfzeile mit der Auswahl von Datum, Uhrzeit und Standort sowie der Live-Anzeige */
 export default function TopBar({ time, observer }: TopBarProps) {
@@ -36,11 +31,6 @@ export default function TopBar({ time, observer }: TopBarProps) {
       document.removeEventListener('keydown', onKey);
     };
   }, [dateOpen]);
-
-  function handleLocationChange(value: string) {
-    if (value === GPS) observer.locate();
-    else observer.selectPreset(value);
-  }
 
   return (
     <header className="topbar">
@@ -82,31 +72,28 @@ export default function TopBar({ time, observer }: TopBarProps) {
         )}
       </div>
 
-      <label className="pill pill--select" title={formatCoordinates(observer.location)}>
-        <Icon name="pin" className="pill__icon" />
-        <select
-          value={observer.locating ? GPS : (observer.presetId ?? CUSTOM)}
-          onChange={(e) => handleLocationChange(e.target.value)}
-          aria-label="Standort"
+      {/* Standort nur anzeigen – eingetragen wird er unter Einstellungen */}
+      <div className="topbar__location">
+        <a className="pill" href="#einstellungen" title="Koordinaten unter Einstellungen ändern">
+          <Icon name="pin" className="pill__icon" />
+          <span className="pill__value">{formatCoordinates(observer.location)}</span>
+        </a>
+        <button
+          type="button"
+          className={observer.locating ? 'icon-btn is-busy' : 'icon-btn'}
+          onClick={observer.locate}
+          disabled={observer.locating}
+          aria-label="Standort per GPS bestimmen"
+          title={observer.locating ? 'Standort wird bestimmt …' : 'Standort per GPS bestimmen'}
         >
-          {LOCATION_PRESETS.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-            </option>
-          ))}
-          <option value={CUSTOM} disabled>
-            Eigener Standort
-          </option>
-          <option value={GPS}>{observer.locating ? 'Standort wird bestimmt …' : 'Mein Standort (GPS)'}</option>
-        </select>
-        <Icon name="chevron-down" size={16} />
-      </label>
-
-      {observer.geoError && (
-        <p className="topbar__error" role="alert">
-          {observer.geoError}
-        </p>
-      )}
+          <Icon name="crosshair" size={20} />
+        </button>
+        {observer.geoError && (
+          <p className="topbar__error" role="alert">
+            {observer.geoError}
+          </p>
+        )}
+      </div>
 
       <div className="topbar__right">
         <button

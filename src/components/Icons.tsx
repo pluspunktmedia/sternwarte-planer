@@ -13,7 +13,8 @@ export type IconName =
   | 'arrow-right'
   | 'chevron-down'
   | 'refresh'
-  | 'pin';
+  | 'pin'
+  | 'crosshair';
 
 interface IconProps {
   name: IconName;
