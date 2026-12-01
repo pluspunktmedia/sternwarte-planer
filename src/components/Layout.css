@@ -110,8 +110,19 @@
   cursor: pointer;
 }
 
-.nightmode:hover {
+.nightmode:hover,
+.nightmode.is-on {
   color: var(--text-h);
+}
+
+.nightmode.is-on .icon {
+  color: #ff8080;
+}
+
+/* Nachtmodus: alles in Rot, damit die Augen dunkeladaptiert bleiben (wie im astro-planer).
+   Der Filter liegt auf dem ganzen App-Rahmen, so färbt er auch Himmelskarte und Aufklappfelder. */
+.app--night {
+  filter: grayscale(1) sepia(1) saturate(5) hue-rotate(-50deg) brightness(0.85);
 }
 
 /* Kopfzeile

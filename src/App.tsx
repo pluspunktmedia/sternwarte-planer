@@ -4,6 +4,7 @@ import type { SkyLayer } from './components/SkyMap';
 import TopBar from './components/TopBar';
 import { useHashPage, type PageId } from './lib/useHashPage';
 import { useObservationTime } from './lib/useObservationTime';
+import { useNightMode } from './lib/useNightMode';
 import { useObserverLocation } from './lib/useObserverLocation';
 import HimmelPage from './pages/HimmelPage';
 import ObjektePage from './pages/ObjektePage';
@@ -26,10 +27,12 @@ export default function App() {
   // Beobachtungsort: Startwert Sternwarte, änderbar unter Einstellungen oder per GPS
   const observer = useObserverLocation();
   const page = useHashPage();
+  // Rotlicht-Darstellung, wird im Browser gespeichert
+  const nightMode = useNightMode();
 
   return (
-    <div className="app">
-      <Sidebar current={page} />
+    <div className={nightMode.on ? 'app app--night' : 'app'}>
+      <Sidebar current={page} nightMode={nightMode} />
 
       <div className="app__main">
         <TopBar time={time} observer={observer} />
@@ -40,7 +43,7 @@ export default function App() {
             {page === 'himmel' && <HimmelPage date={time.date} location={observer.location} />}
             {page === 'objekte' && <ObjektePage date={time.date} location={observer.location} />}
             {page === 'planeten' && <PlanetenPage date={time.date} location={observer.location} />}
-            {page === 'einstellungen' && <EinstellungenPage observer={observer} />}
+            {page === 'einstellungen' && <EinstellungenPage observer={observer} nightMode={nightMode} />}
           </div>
         </main>
       </div>

@@ -60,7 +60,7 @@ sternwarte-planer/
 │   ├── pages/                # Seiten (Himmel, Objekte, Planeten, Einstellungen)
 │   ├── components/           # Oberflächen-Bausteine (Navigation, Kopfzeile, Karten, Tabellen, Himmelskarte, Icons)
 │   ├── data/                 # Daten (Standort, Mond und Planeten, Deep-Sky-Objekte, helle Sterne und Sternbildlinien)
-│   └── lib/                  # Hilfsfunktionen (Positionen, Auf-/Untergang, Sichtbarkeit, Formatierung)
+│   └── lib/                  # Hilfsfunktionen (Positionen, Auf-/Untergang, Sichtbarkeit, Formatierung, Hooks für Zeit, Ort und Nachtmodus)
 ├── public/
 │   └── icons/                # Icons als SVG-Dateien
 ├── docs/
